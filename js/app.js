@@ -43,6 +43,9 @@
   /* ---------------- Init ---------------- */
   async function init() {
     bindEvents();
+    // اسپلش
+    setTimeout(hideSplash, 900);
+
     try { await DB.open(); } catch (e) { toast('خطا در باز کردن دیتابیس', 'err'); return; }
     await loadAll();
     // PWA
@@ -74,6 +77,11 @@
     else if (h < 21) g = 'عصر بخیر 🌆';
     else g = 'شب بخیر 🌙';
     $('#greetingText').textContent = g;
+  }
+
+  function hideSplash() {
+    const s = $('#splash');
+    if (s) s.classList.add('hidden');
   }
 
   async function loadAll() {
