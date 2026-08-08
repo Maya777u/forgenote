@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeNote — قالب گیج: کنسول ابزار دقیق</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0908;--panel:#16130f;--panel2:#1e1914;--steel:#2a2d33;
+  --brass:#c9963f;--brass2:#e8c56a;--copper:#a85f2a;--rust:#8a3d1a;
+  --green:#5cb85c;--amber:#e0a830;--red:#d9534f;
+  --text:#e8e2d4;--dim:#8f8266;--font:'Vazirmatn',sans-serif;
+}
+body{font-family:var(--font);background:
+  radial-gradient(1000px 600px at 50% -10%,rgba(201,150,63,.09),transparent 60%),var(--bg);
+  background-color:#0a0908;color:var(--text);min-height:100vh;line-height:1.6;padding-bottom:100px;overflow-x:hidden}
+/* برچسب‌های هشدار بالا */
+.warnbar{display:flex;gap:8px;padding:10px 14px;background:#070605;border-bottom:1px solid #2a2318}
+.warnlamp{flex:1;display:flex;align-items:center;gap:6px;justify-content:center;font-size:9.5px;color:var(--dim);
+  padding:4px 6px;border-radius:6px;background:#100d0a;border:1px solid #2a2318;font-weight:700}
+.warnlamp i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.warnlamp .g{background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s infinite}
+.warnlamp .y{background:var(--yellow);box-shadow:0 0 8px var(--yellow);animation:blink 1.4s infinite}
+.warnlamp .r{background:var(--red);box-shadow:0 0 8px var(--red);animation:blink .8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+/* ===== هدر — پنل فلزی ===== */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;
+  background:linear-gradient(180deg,#211b12,#14110c);border-bottom:3px solid #3a2f1c;position:sticky;top:0;z-index:50;
+  box-shadow:0 4px 20px rgba(0,0,0,.6)}
+.hdr::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:3px;
+  background:repeating-linear-gradient(90deg,#c9963f 0 8px,transparent 8px 16px);opacity:.5}
+.brand{display:flex;align-items:center;gap:10px}
+.plate{background:linear-gradient(145deg,#3d3a33,#23211c);border:1px solid #57503f;border-radius:8px;
+  padding:5px 12px;box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08);text-align:center}
+.plate b{display:block;font-size:14px;color:var(--brass2);letter-spacing:2px}
+.plate span{font-size:8.5px;color:#9a8c6a;letter-spacing:1px}
+/* ===== گیج‌ها ===== */
+.gauge-main{padding:18px 16px 6px}
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.gwrap{text-align:center;background:linear-gradient(180deg,#1c1812,#120f0b);border:1px solid #33291a;border-radius:16px;padding:10px 4px 8px;
+  box-shadow:inset 0 0 0 3px #0d0b08,0 6px 18px rgba(0,0,0,.5);position:relative}
+.gwrap::before{content:'';position:absolute;inset:4px;border:1px solid rgba(201,150,63,.15);border-radius:12px;pointer-events:none}
+.glabel{font-size:9px;color:var(--dim);font-weight:700;margin-bottom:4px}
+.gauge-svg{width:74px;height:58px}
+.gval{font-size:19px;font-weight:900;color:var(--brass2);margin-top:2px;text-shadow:0 0 12px rgba(201,150,63,.4)}
+.gsub{font-size:8.5px;color:var(--dim);margin-top:-2px}
+/* ===== main ===== */
+.main{max-width:620px;margin:0 auto;padding:4px 16px 10px}
+.section-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--brass2);margin:16px 0 10px;letter-spacing:.5px}
+.section-title::before{content:'';width:20px;height:2px;background:var(--brass);opacity:.7}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,150,63,.4),transparent)}
+/* ===== پنل‌ها ===== */
+.panel{background:linear-gradient(160deg,#1b1610,#131009);border:1px solid #33291a;border-radius:16px;padding:15px;margin-bottom:13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.5);position:relative}
+.panel::after{content:'';position:absolute;inset:5px;border:1px dashed rgba(201,150,63,.09);border-radius:11px;pointer-events:none}
+/* پرچ‌ها */
+.rivets{position:absolute;inset:0;pointer-events:none}
+.rivets i{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d9a0,#8a7436 60%,#4a3d1e);box-shadow:0 1px 1px rgba(0,0,0,.8)}
+.rivets i:nth-child(1){top:6px;right:8px}.rivets i:nth-child(2){top:6px;left:8px}
+.rivets i:nth-child(3){bottom:6px;right:8px}.rivets i:nth-child(4){bottom:6px;left:8px}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ph h3{font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px}
+.ph h3 em{width:5px;height:5px;transform:rotate(45deg);background:var(--brass);box-shadow:0 0 6px var(--brass)}
+.ph .sub{font-size:9px;color:var(--dim)}
+/* ردیف مواد */
+.mrow{display:flex;align-items:center;justify-content:space-between;padding:7px 2px;border-bottom:1px solid rgba(201,150,63,.08);font-size:12.5px}
+.mrow:last-child{border:none}
+.mrow .n{display:flex;align-items:center;gap:7px}
+.mrow .n b{font-weight:700}
+.mrow .n small{font-size:9px;color:var(--brass2);background:rgba(201,150,63,.1);border:1px solid rgba(201,150,63,.2);padding:0 6px;border-radius:99px}
+.mrow .q{font-weight:900;font-variant-numeric:tabular-nums}
+.mrow .q.need{color:var(--red)}
+.mrow .q.ok{color:var(--green)}
+.mrow .q.warn{color:var(--yellow)}
+/* محصولات — قطعه‌های روی میز */
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.part{background:linear-gradient(160deg,#262322,#17141a);border:1px solid #3d3629;border-radius:12px;padding:11px 4px;text-align:center;position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 12px rgba(0,0,0,.4)}
+.part::before{content:'';position:absolute;top:5px;left:50%;transform:translateX(-50%);width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:.5}
+.part b{display:block;font-size:18px;font-weight:900;color:var(--brass2)}
+.part b.d{font-size:12px;color:var(--green)}
+.part span{font-size:8.5px;color:var(--dim)}
+/* نوار پایین — صفحه‌کلید صنعتی */
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:9px 10px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#1d1716,#100d0c);border-top:2px solid #3a2f1c;z-index:50}
+.nbtn{flex:1;background:linear-gradient(180deg,#2b261f,#191512);border:1px solid #3f362a;border-radius:11px;color:var(--dim);
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;cursor:pointer;font-family:var(--font);font-size:9px;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.5)}
+.nbtn svg{width:19px;height:19px}
+.nbtn.on{color:var(--brass2);background:linear-gradient(180deg,#3a3120,#241d12);border-color:var(--brass);
+  box-shadow:0 0 14px rgba(201,150,63,.25),inset 0 1px 0 rgba(255,255,255,.1)}
+</style>
+</head>
+<body>
+
+<div class="warnbar">
+  <div class="warnlamp"><i class="g"></i>سیستم فعال</div>
+  <div class="warnlamp"><i class="y"></i>نیاز خرید: ۴</div>
+  <div class="warnlamp"><i class="r"></i>الکترود تمام شد</div>
+</div>
+
+<header class="hdr">
+  <div class="brand">
+    <div class="plate"><b>فورج‌نوت</b><span>SMART WORKSHOP</span></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <span style="font-size:9px;color:var(--dim)">18 مرداد 1404</span>
+    <span style="width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)"></span>
+  </div>
+</header>
+
+<div class="gauge">
+  <div class="gauges">
+    <div class="gwrap"><div class="glabel">یادداشت‌ها</div>
+      <svg class="gauge-svg" viewBox="0 0 120 120">
+        <defs><linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d321d"/><stop offset="1" stop-color="#18120c"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="48" fill="url(#d1)" stroke="#5a4a28" stroke-width="2"/>
+        <path d="M 22 84 A 48 48 0 0 1 98 84" fill="none" stroke="#5cb85c" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <path d="M 60 60 L 82 40" stroke="#e8c56a" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="5" fill="#e8c56a"/>
+      </svg>
+      <div class="gval">۱۲</div><div class="gsub">کل یادداشت</div>
+    </div>
+    <div class="gwrap">
+      <div class="glabel">نیاز خرید</div>
+      <svg class="gauge-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="48" fill="url(#d1)" stroke="#5a4a28" stroke-width="2"/>
+        <path d="M 22 84 A 48 48 0 0 1 98 84" fill="none" stroke="#d9534f" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <path d="M 60 60 L 38 44" stroke="#e8c56a" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="5" fill="#e8c56a"/>
+      </svg>
+      <div class="gval" style="color:var(--red)">۴</div><div class="gsub">مورد</div>
+    </div>
+    <div class="gwrap">
+      <div class="glabel">موجودی</div>
+      <svg class="gauge-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="48" fill="url(#d1)" stroke="#5a4a28" stroke-width="2"/>
+        <path d="M 22 84 A 48 48 0 0 1 98 84" fill="none" stroke="#e0a830" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <path d="M 60 60 L 64 30" stroke="#e8c56a" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="5" fill="#e8c56a"/>
+      </svg>
+      <div class="gval">۲۴</div><div class="gsub">قلم کالا</div>
+    </div>
+    <div class="gwrap">
+      <div class="glabel">این ماه</div>
+      <svg class="gauge-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="48" fill="url(#d1)" stroke="#5a4a28" stroke-width="2"/>
+        <path d="M 22 84 A 48 48 0 0 1 98 84" fill="none" stroke="#5cb85c" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <path d="M 60 60 L 74 34" stroke="#e8c56a" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="5" fill="#e8c56a"/>
+      </svg>
+      <div class="gval">۳</div><div class="gsub">مجسمه</div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="section-title">وضعیت کارگاه</div>
+
+  <div class="panel">
+    <span class="rivets"><i></i><i></i><i></i><i></i></span>
+    <div class="ph"><h3><em></em> مواد: موجودی و نیاز</h3><span class="sub">اولویت‌بندی خودکار</span></div>
+    <div class="mrow"><div class="n"><b>مهره چشم مگس</b><small>مهره</small></div><span class="q need">۷ عدد</span></div>
+    <div class="mrow"><div class="n"><b>الکترود جوش</b><small>جوش</small></div><span class="q need">۲ بسته</span></div>
+    <div class="mrow"><div class="n"><b>لوله ۳۰ میل</b><small>لوله</small></div><span class="q ok">۳ متر</span></div>
+    <div class="mrow"><div class="n"><b>ورق مس</b><small>مس</small></div><span class="q warn">۱ ورق</span></div>
+  </div>
+
+  <div class="panel">
+    <span class="rivets"><i></i><i></i><i></i><i></i></span>
+    <div class="ph"><h3><em></em> مجسمه‌های روی میز کار</h3><span class="sub">مقایسه ماهانه</span></div>
+    <div class="parts">
+      <div class="part"><b>۳</b><span>این ماه</span></div>
+      <div class="part"><b>۲</b><span>ماه قبل</span></div>
+      <div class="part"><b class="d">▲ +۱</b><span>تغییر</span></div>
+      <div class="part"><b>۹</b><span>مجموع</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <span class="rivets"><i></i><i></i><i></i><i></i></span>
+    <div class="ph"><h3><em></em> داغی هر بخش 🔥</h3><span class="sub">حجم فعالیت</span></div>
+    <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:10.5px;color:var(--dim);width:64px">کار روزانه</span><div style="flex:1;height:12px;background:#0d0a07;border-radius:4px;border:1px solid #2a2318;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)"><div style="width:90%;height:100%;background:repeating-linear-gradient(90deg,#c9963f 0 10px,#8a5c1f 10px 12px);border-radius:2px"></div></div><b style="font-size:11px">۸</b></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:10.5px;color:var(--dim);width:64px">خرید</span><div style="flex:1;height:12px;background:#0d0b08;border:1px solid #2a2318;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)"><div style="width:55%;height:100%;background:repeating-linear-gradient(90deg,#c9963f 0 8px,#8a5c1f 8px 10px)"></div></div><b style="font-size:11px">۳</b></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:10.5px;color:var(--dim);width:64px">ایده</span><div style="flex:1;height:12px;background:#0d0b08;border:1px solid #2a2318;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)"><div style="width:30%;height:100%;background:repeating-linear-gradient(90deg,#c9963f 0 8px,#8a5c1f 8px 10px)"></div></div><b style="font-size:11px">۱</b></div>
+    </div>
+  </div>
+</main>
+
+<nav class="nav">
+  <button class="nbtn on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>داشبورد</button>
+  <button class="nbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>یادداشت</button>
+  <button class="nbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 19H15a3 3 0 003-3v-8"/></svg>مواد</button>
+  <button class="nbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>مجسمه</button>
+</nav>
+
+</body>
+</html>

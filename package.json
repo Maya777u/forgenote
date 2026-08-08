@@ -1,0 +1,26 @@
+{
+  "name": "forge-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "sw.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maya777u/forgenote.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Maya777u/forgenote/issues"
+  },
+  "homepage": "https://github.com/Maya777u/forgenote#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^24.1.3",
+    "playwright-core": "^1.62.1"
+  }
+}

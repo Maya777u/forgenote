@@ -1,5 +1,5 @@
 /* ForgeNote — Service Worker — آفلاین کامل */
-const CACHE = 'forgenote-v2';
+const CACHE = 'forgenote-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -31,7 +31,6 @@ self.addEventListener('activate', function (e) {
 
 self.addEventListener('fetch', function (e) {
   const url = new URL(e.request.url);
-  // فقط GET و همین‌اوریجین
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith(
     caches.match(e.request).then(function (cached) {

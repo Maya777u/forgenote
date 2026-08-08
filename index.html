@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#14110e">
-  <meta name="description" content="فورج‌نوت — دفترچه هوشمند کارگاه: یادداشت، مواد، محصولات و خرید">
-  <title>فورج‌نوت | دفترچه هوشمند کارگاه</title>
+  <meta name="theme-color" content="#0a0908">
+  <meta name="description" content="فورج‌نوت — کنسول هوشمند کارگاه: یادداشت، مواد، محصولات، خرید و پشتیبان‌گیری">
+  <title>فورج‌نوت | کنسول هوشمند کارگاه</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -16,58 +16,42 @@
 </head>
 <body>
 
-  <!-- ===== Splash Screen ===== -->
+  <!-- ===== Splash ===== -->
   <div id="splash" class="splash">
-    <div class="splash-gear">
-      <svg viewBox="0 0 100 100" width="86" height="86">
-        <g fill="none" stroke="url(#sg)" stroke-width="5" stroke-linecap="round">
-          <defs>
-            <linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#e8c56a"/><stop offset="1" stop-color="#b06a2e"/>
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="50" r="24" stroke-width="6"/>
-          <circle cx="50" cy="50" r="8" fill="url(#lgG)" stroke="none"/>
-          <line x1="50" y1="6"  x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="94"/>
-          <line x1="6"  y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="94" y2="50"/>
-          <line x1="18.9" y1="18.9" x2="25.9" y2="25.9"/><line x1="74.1" y1="74.1" x2="81.1" y2="81.1"/>
-          <line x1="18.9" y1="81.1" x2="25.9" y2="74.1"/><line x1="74.1" y1="25.9" x2="81.1" y2="18.9"/>
-        </g>
+    <div class="splash-plate">
+      <svg viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="url(#spg)" stroke-width="3.4" stroke-linecap="round" class="splash-gear">
+        <defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c56a"/><stop offset="1" stop-color="#a85f2a"/></linearGradient></defs>
+        <circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3.2" fill="url(#spg)" stroke="none"/>
+        <line x1="24" y1="2" x2="24" y2="8"/><line x1="24" y1="40" x2="24" y2="46"/>
+        <line x1="2" y1="24" x2="8" y2="24"/><line x1="40" y1="24" x2="46" y2="24"/>
+        <line x1="8.4" y1="8.4" x2="12.7" y2="12.7"/><line x1="35.3" y1="35.3" x2="39.6" y2="39.6"/>
+        <line x1="8.4" y1="39.6" x2="12.7" y2="35.3"/><line x1="35.3" y1="12.7" x2="39.6" y2="8.4"/>
       </svg>
     </div>
-    <div class="splash-title">فورج‌نوت</div>
-    <div class="splash-sub">دفترچه هوشمند کارگاه</div>
+    <div class="splash-brand">فورج‌نوت</div>
+    <div class="splash-sub">کنسول هوشمند کارگاه</div>
     <div class="splash-bar"><span></span></div>
   </div>
 
-  <!-- ===== پس‌زمینه تزئینی ===== -->
-  <div class="bg-decor" aria-hidden="true">
-    <svg class="bg-gear g1" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="24" y1="2" x2="24" y2="8"/><line x1="24" y1="40" x2="24" y2="46"/><line x1="2" y1="24" x2="8" y2="24"/><line x1="40" y1="24" x2="46" y2="24"/><line x1="8.4" y1="8.4" x2="12.7" y2="12.7"/><line x1="35.3" y1="35.3" x2="39.6" y2="39.6"/></g></svg>
-    <svg class="bg-gear g2" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="24" y1="2" x2="24" y2="8"/><line x1="24" y1="40" x2="24" y2="46"/><line x1="2" y1="24" x2="8" y2="24"/><line x1="40" y1="24" x2="46" y2="24"/><line x1="8.4" y1="8.4" x2="12.7" y2="12.7"/><line x1="35.3" y1="35.3" x2="39.6" y2="39.6"/></g></svg>
-    <svg class="bg-gear g3" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="24" y1="2" x2="24" y2="8"/><line x1="24" y1="40" x2="24" y2="46"/><line x1="2" y1="24" x2="8" y2="24"/><line x1="40" y1="24" x2="46" y2="24"/><line x1="8.4" y1="8.4" x2="12.7" y2="12.7"/><line x1="35.3" y1="35.3" x2="39.6" y2="39.6"/></g></svg>
+  <!-- ===== نوار هشدار ===== -->
+  <div class="warnbar" id="warnbar">
+    <div class="warnlamp"><i class="g"></i><span id="warnSys">سیستم فعال</span></div>
+    <div class="warnlamp" id="warnNeedWrap"><i class="y"></i><span id="warnNeed">نیاز خرید: ۰</span></div>
+    <div class="warnlamp" id="warnLowWrap" style="display:none"><i class="r"></i><span id="warnLow">الکترود تمام شد</span></div>
   </div>
 
-  <!-- ===== Header ===== -->
-  <header class="app-header">
+  <!-- ===== هدر ===== -->
+  <header class="hdr">
     <div class="brand">
-      <svg class="gear-spin" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
-        <circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
-        <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
-        <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
-          <line x1="24" y1="2"  x2="24" y2="8"/><line x1="24" y1="40" x2="24" y2="46"/>
-          <line x1="2"  y1="24" x2="8"  y2="24"/><line x1="40" y1="24" x2="46" y2="24"/>
-          <line x1="8.4" y1="8.4"  x2="12.7" y2="12.7"/><line x1="35.3" y1="35.3" x2="39.6" y2="39.6"/>
-          <line x1="8.4" y1="39.6" x2="12.7" y2="35.3"/><line x1="35.3" y1="12.7" x2="39.6" y2="8.4"/>
-        </g>
-      </svg>
-      <div class="brand-text">
-        <h1>فورج‌نوت</h1>
-        <span>دفترچه هوشمند کارگاه</span>
+      <div class="plate">
+        <b>فورج‌نوت</b>
+        <span>SMART WORKSHOP</span>
       </div>
     </div>
-    <div class="header-actions">
-      <span class="online-dot" id="onlineDot" title="وضعیت اینترنت"></span>
-      <button class="icon-btn" id="installBtn" title="نصب روی گوشی" hidden>
+    <div class="hdr-right">
+      <span class="hdr-date" id="hdrDate"></span>
+      <span class="online-dot" id="onlineDot"></span>
+      <button class="icon-btn" id="installBtn" hidden title="نصب روی گوشی">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
       </button>
     </div>
@@ -76,52 +60,69 @@
   <!-- ===== Toast ===== -->
   <div id="toast" class="toast" role="status"></div>
 
-  <!-- ===== Main ===== -->
-  <main class="app-main">
+  <main class="main">
 
-    <!-- نوار پیشنهاد تشخیص خودکار -->
+    <!-- نوار پیشنهاد تشخیص -->
     <div id="suggestBar" class="suggest-bar" style="display:none"></div>
 
-    <!-- ===== Dashboard ===== -->
+    <!-- ===== داشبورد ===== -->
     <section id="view-dashboard" class="view active">
-      <div class="greeting">
-        <h2 id="greetingText">سلام 👋</h2>
-        <p>وضعیت کارگاهت — یه نگاه بنداز</p>
+      <div class="greet">
+        <h2 id="greetingText">سلام استاد 👋</h2>
+        <p>وضعیت کارگاه — یک نگاه بنداز</p>
       </div>
-      <div class="stat-grid" id="statGrid"></div>
+
+      <div class="gauges" id="gaugeGrid"></div>
+
+      <div class="section-title"><i></i> وضعیت کارگاه</div>
+
       <div class="panel">
-        <div class="panel-head"><h3>⚙️ مواد: موجودی و نیاز</h3><span class="panel-sub">جمع کل یادداشت‌ها</span></div>
+        <span class="rivets"><i></i><i></i><i></i><i></i></span>
+        <div class="ph"><h3><em></em> مواد: موجودی و نیاز</h3><span class="sub">اولویت‌بندی خودکار</span></div>
         <div id="dashMaterials"></div>
       </div>
+
       <div class="panel">
-        <div class="panel-head"><h3>📦 مجسمه‌های ساخته‌شده</h3><span class="panel-sub">مقایسه ماهانه</span></div>
+        <span class="rivets"><i></i><i></i><i></i><i></i></span>
+        <div class="ph"><h3><em></em> مجسمه‌های روی میز کار</h3><span class="sub">مقایسه ماهانه</span></div>
         <div id="dashProducts"></div>
       </div>
+
       <div class="panel">
-        <div class="panel-head"><h3>🏷️ دسته‌بندی یادداشت‌ها</h3><span class="panel-sub">بر اساس تحلیل خودکار</span></div>
+        <span class="rivets"><i></i><i></i><i></i><i></i></span>
+        <div class="ph"><h3><em></em> داغی هر بخش 🔥</h3><span class="sub">حجم فعالیت</span></div>
         <div id="dashCats"></div>
+      </div>
+
+      <!-- ویجت فعالیت هفتگی -->
+      <div class="panel" id="weekPanel" style="display:none">
+        <span class="rivets"><i></i><i></i><i></i><i></i></span>
+        <div class="ph"><h3><em></em> فعالیت هفتگی</h3><span class="sub">۷ روز اخیر</span></div>
+        <div id="weekChart" class="week-chart"></div>
       </div>
     </section>
 
-    <!-- ===== Notes ===== -->
+    <!-- ===== یادداشت‌ها ===== -->
     <section id="view-notes" class="view">
       <div class="view-head">
         <h2>📝 یادداشت‌ها</h2>
         <button class="btn primary" data-open-modal="noteModal">+ یادداشت</button>
       </div>
       <div class="search-bar">
+        <span class="search-ico">🔍</span>
         <input type="search" id="noteSearch" class="input" placeholder="جستجو در یادداشت‌ها...">
       </div>
       <div id="notesList" class="card-list"></div>
     </section>
 
-    <!-- ===== Materials ===== -->
+    <!-- ===== مواد ===== -->
     <section id="view-materials" class="view">
       <div class="view-head">
         <h2>🔩 مواد</h2>
         <button class="btn primary" data-open-modal="materialModal">+ ماده</button>
       </div>
       <div class="search-bar">
+        <span class="search-ico">🔍</span>
         <input type="search" id="materialSearch" class="input" placeholder="جستجوی مواد...">
       </div>
       <div class="seg-control">
@@ -133,7 +134,7 @@
       <div id="materialsList" class="card-list" style="margin-top:12px"></div>
     </section>
 
-    <!-- ===== Products ===== -->
+    <!-- ===== مجسمه‌ها ===== -->
     <section id="view-products" class="view">
       <div class="view-head">
         <h2>📦 مجسمه‌ها</h2>
@@ -142,29 +143,81 @@
       <div id="productsList" class="card-list"></div>
     </section>
 
+    <!-- ===== تنظیمات ===== -->
+    <section id="view-settings" class="view">
+      <div class="view-head">
+        <h2>⚙️ تنظیمات</h2>
+      </div>
+
+      <div class="panel">
+        <span class="rivets"><i></i><i></i><i></i><i></i></span>
+        <div class="ph"><h3><em></em> 💾 پشتیبان‌گیری</h3><span class="sub">خروجی و ورود داده</span></div>
+        <p class="set-desc">از همه‌چیز (یادداشت‌ها، مواد، مجسمه‌ها و تنظیمات) یک فایل پشتیبان بساز یا از فایل قبلی برگردون.</p>
+        <div class="set-actions">
+          <button class="btn primary" id="btnBackup">⬇️ دریافت فایل پشتیبان</button>
+          <button class="btn ghost" id="btnRestore">⬆️ بازیابی از فایل</button>
+          <input type="file" id="restoreFile" accept="application/json,.json" style="display:none">
+        </div>
+      </div>
+
+      <div class="panel">
+        <span class="rivets"><i></i><i></i><i></i><i></i></span>
+        <div class="ph"><h3><em></em> ☁️ همگام‌سازی گیت‌هاب</h3><span class="sub">سینک ابری (اختیاری)</span></div>
+        <p class="set-desc">داده‌ها در یک مخزن خصوصی گیت‌هاب ذخیره می‌شن تا بین دستگاه‌ها همگام باشن و گم نشن. توکن با کلاسیک (دسترسی repo) بساز.</p>
+        <div class="set-field">
+          <label>نام کاربری گیت‌هاب</label>
+          <input type="text" id="ghUser" class="input" placeholder="مثلا Maya777u" autocomplete="off">
+        </div>
+        <div class="set-field">
+          <label>توکن (کلاسیک، دسترسی repo)</label>
+          <input type="password" id="ghToken" class="input" placeholder="ghp_..." autocomplete="off">
+        </div>
+        <div class="set-field">
+          <label>نام مخزن (بدون فاصله)</label>
+          <input type="text" id="ghRepo" class="input" placeholder="مثلا forgenote-backup" autocomplete="off">
+        </div>
+        <div class="set-actions">
+          <button class="btn primary" id="btnGhSave">🔗 ذخیره و اتصال</button>
+          <button class="btn ghost" id="btnGhSync">🔄 سینک هم‌اکنون</button>
+          <button class="btn ghost danger" id="btnGhClear">🗑️ قطع اتصال</button>
+        </div>
+        <div class="set-status" id="ghStatus">متصل نیست</div>
+      </div>
+
+      <div class="panel">
+        <span class="rivets"><i></i><i></i><i></i><i></i></span>
+        <div class="ph"><h3><em></em> ℹ️ درباره</h3><span class="sub">نسخه</span></div>
+        <p class="set-desc" id="aboutText">فورج‌نوت — کنسول هوشمند کارگاه. نسخه ۳ (کنسول ابزار دقیق).<br>همه داده‌ها روی همون گوشیِ تو ذخیره می‌شن — خصوصی و آفلاین.</p>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ===== Bottom Nav ===== -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-view="dashboard">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+  <!-- ===== ناوبری پایین ===== -->
+  <nav class="nav">
+    <button class="nbtn active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
       <span>داشبورد</span>
     </button>
-    <button class="nav-btn" data-view="notes">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    <button class="nbtn" data-view="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
       <span>یادداشت</span>
     </button>
-    <button class="nav-btn" data-view="materials">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 19H15a3 3 0 003-3v-8"/></svg>
+    <button class="nbtn" data-view="materials">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 19H15a3 3 0 003-3v-8"/></svg>
       <span>مواد</span>
     </button>
-    <button class="nav-btn" data-view="products">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+    <button class="nbtn" data-view="products">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
       <span>مجسمه‌ها</span>
+    </button>
+    <button class="nbtn" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      <span>تنظیمات</span>
     </button>
   </nav>
 
-  <!-- ===== Modal: Note ===== -->
+  <!-- ===== مودال یادداشت ===== -->
   <div class="modal" id="noteModal" aria-hidden="true">
     <div class="modal-box">
       <div class="modal-head">
@@ -202,7 +255,7 @@
     </div>
   </div>
 
-  <!-- ===== Modal: Material ===== -->
+  <!-- ===== مودال ماده ===== -->
   <div class="modal" id="materialModal" aria-hidden="true">
     <div class="modal-box">
       <div class="modal-head">
@@ -216,22 +269,11 @@
         </label>
         <label>خانواده
           <select id="materialFamily" class="input">
-            <option value="مهره">مهره</option>
-            <option value="پیچ">پیچ</option>
-            <option value="لوله">لوله</option>
-            <option value="پروفیل">پروفیل</option>
-            <option value="ورق">ورق</option>
-            <option value="میلگرد">میلگرد</option>
-            <option value="چرخ‌دنده">چرخ‌دنده</option>
-            <option value="یاتاقان">یاتاقان</option>
-            <option value="زنجیر">زنجیر</option>
-            <option value="جوش">جوش</option>
-            <option value="مس">مس</option>
-            <option value="میخ">میخ</option>
-            <option value="برق">برق</option>
-            <option value="رنگ">رنگ</option>
-            <option value="لاستیک">لاستیک</option>
-            <option value="سایر">سایر</option>
+            <option value="مهره">مهره</option><option value="پیچ">پیچ</option><option value="لوله">لوله</option>
+            <option value="پروفیل">پروفیل</option><option value="ورق">ورق</option><option value="میلگرد">میلگرد</option>
+            <option value="چرخ‌دنده">چرخ‌دنده</option><option value="یاتاقان">یاتاقان</option><option value="زنجیر">زنجیر</option>
+            <option value="جوش">جوش</option><option value="مس">مس</option><option value="میخ">میخ</option>
+            <option value="برق">برق</option><option value="رنگ">رنگ</option><option value="لاستیک">لاستیک</option><option value="سایر">سایر</option>
           </select>
         </label>
         <div class="row-2">
@@ -240,12 +282,8 @@
           </label>
           <label>واحد
             <select id="materialUnit" class="input">
-              <option value="عدد">عدد</option>
-              <option value="بسته">بسته</option>
-              <option value="متر">متر</option>
-              <option value="سانتی‌متر">سانتی‌متر</option>
-              <option value="کیلوگرم">کیلوگرم</option>
-              <option value="جفت">جفت</option>
+              <option value="عدد">عدد</option><option value="بسته">بسته</option><option value="متر">متر</option>
+              <option value="سانتی‌متر">سانتی‌متر</option><option value="کیلوگرم">کیلوگرم</option><option value="جفت">جفت</option>
             </select>
           </label>
         </div>
@@ -264,7 +302,7 @@
     </div>
   </div>
 
-  <!-- ===== Modal: Product ===== -->
+  <!-- ===== مودال محصول ===== -->
   <div class="modal" id="productModal" aria-hidden="true">
     <div class="modal-box">
       <div class="modal-head">
@@ -292,12 +330,12 @@
     </div>
   </div>
 
-  <!-- ===== Modal: Confirm ===== -->
+  <!-- ===== مودال تأیید ===== -->
   <div class="modal" id="confirmModal" aria-hidden="true">
     <div class="modal-box modal-sm">
       <div class="modal-head"><h3>تأیید حذف</h3></div>
       <div class="modal-body">
-        <p id="confirmText" style="font-size:13.5px;color:var(--text-dim)">مطمئنی؟</p>
+        <p id="confirmText" style="font-size:13.5px;color:var(--dim)">مطمئنی؟</p>
         <div class="modal-actions">
           <button type="button" class="btn ghost" data-close-modal="confirmModal">انصراف</button>
           <button type="button" class="btn danger" id="confirmYes">حذف</button>

@@ -123,6 +123,31 @@
     });
   }
 
+  /** پاک کردن کامل یک جدول */
+  function clear(store) {
+    return new Promise(function (resolve, reject) {
+      open().then(function (db) {
+        const t = db.transaction(store, 'readwrite');
+        const req = t.objectStore(store).clear();
+        req.onsuccess = function () { resolve(); };
+        req.onerror = function () { reject(req.error); };
+      }).catch(reject);
+    });
+  }
+
+  /** افزودن گروهی (برای بازیابی) — آیدی‌های رکوردها حفظ می‌شوند */
+  function bulkPut(store, items) {
+    return new Promise(function (resolve, reject) {
+      open().then(function (db) {
+        const t = db.transaction(store, 'readwrite');
+        const s = t.objectStore(store);
+        items.forEach(function (it) { s.put(it); });
+        t.oncomplete = function () { resolve(); };
+        t.onerror = function () { reject(t.error); };
+      }).catch(reject);
+    });
+  }
+
   /** متادیتا */
   function getMeta(key, def) {
     return getAll('meta').then(function (rows) {
@@ -181,6 +206,8 @@
     add: add,
     put: put,
     del: del,
+    clear: clear,
+    bulkPut: bulkPut,
     getMeta: getMeta,
     setMeta: setMeta,
     getAllMaterials: getAllMaterials,

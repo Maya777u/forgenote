@@ -1,11 +1,11 @@
 {
-  "name": "فورج‌نوت — دفترچه کارگاه",
+  "name": "فورج‌نوت — کنسول هوشمند کارگاه",
   "short_name": "فورج‌نوت",
-  "description": "دفترچه هوشمند کارگاه: یادداشت، مواد، محصولات و خرید",
+  "description": "کنسول هوشمند کارگاه: یادداشت، مواد، محصولات، خرید، پشتیبان‌گیری و سینک ابری",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#14110e",
-  "theme_color": "#14110e",
+  "background_color": "#0a0908",
+  "theme_color": "#0a0908",
   "dir": "rtl",
   "lang": "fa",
   "icons": [

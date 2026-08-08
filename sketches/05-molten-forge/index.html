@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeNote — قالب کوره: آهن گداخته</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0c0705;--ember:#ff6b35;--ember2:#ff9d5c;--lava:#f5c15a;--lava2:#ffdf8e;
+  --iron:#241b16;--iron2:#2e231c;--soot:#170f0b;
+  --green:#7ed9a0;--red:#ff5b4d;--text:#f7e8dd;--dim:#b08d74;
+  --font:'Vazirmatn',sans-serif;
+}
+body{font-family:var(--font);background:
+  radial-gradient(700px 350px at 50% 0%,rgba(255,107,53,.13),transparent 65%),
+  radial-gradient(500px 300px at 90% 50%,rgba(255,159,92,.06),transparent 60%),
+  #0c0708;color:var(--text);min-height:100vh;line-height:1.6;padding-bottom:100px;overflow-x:hidden}
+/* ===== اخگرهای شناور ===== */
+.embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ember{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--ember);
+  box-shadow:0 0 8px var(--ember),0 0 20px rgba(255,107,53,.5);opacity:.7;animation:rise linear infinite}
+.ember:nth-child(1){left:8%;animation-duration:9s;animation-delay:0s}
+.ember:nth-child(2){left:22%;animation-duration:12s;animation-delay:2s;width:3px;height:3px}
+.ember:nth-child(3){left:37%;animation-duration:8s;animation-delay:4s}
+.ember:nth-child(4){left:55%;animation-duration:11s;animation-delay:1s;width:5px;height:5px}
+.ember:nth-child(5){left:70%;animation-duration:9.5s;animation-delay:3s;width:3px}
+.ember:nth-child(6){left:84%;animation-duration:10s;animation-delay:5s}
+.ember:nth-child(7){left:94%;animation-duration:8.5s;animation-delay:2.5s;width:3px}
+@keyframes float{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-105vh) translateX(20px);opacity:0}}
+/* ===== هدر — میله گداخته ===== */
+.hdr{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:15px 16px;background:linear-gradient(180deg,#150d09,#0c0708);border-bottom:2px solid rgba(255,107,53,.5);
+  box-shadow:0 0 24px rgba(255,107,53,.15)}
+.hdr .flame{width:34px;height:34px;position:relative}
+.hdr .flame::before{content:'';position:absolute;width:14px;height:18px;background:radial-gradient(ellipse at 50% 80%,#ffdf8e,#ff6b35 60%,transparent);
+  border-radius:50% 50% 45% 45%;bottom:2px;right:10px;filter:blur(.5px);animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scaleY(1) rotate(-3deg);opacity:.95}50%{transform:scaleY(1.2) rotate(2deg);opacity:1}}
+.brand h1{font-size:19px;font-weight:900;color:var(--lava2);text-shadow:0 0 18px rgba(255,159,92,.5)}
+.brand span{font-size:10px;color:var(--dim)}
+/* ===== core / هسته ها ===== */
+.core-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 16px 6px}
+.core{position:relative;border-radius:20px;padding:18px 16px;overflow:hidden;
+  background:linear-gradient(160deg,#241710 0%,#16100a 55%,#0f0a07 100%);
+  border:1px solid rgba(255,107,53,.4);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 20px rgba(255,107,53,.08),inset 0 1px 0 rgba(255,180,120,.15)}
+.core::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,#ff6b35,#ffdf8e,#ff6b35,transparent);animation:sheen 3s linear infinite}
+@keyframes sheen{0%{background-position:0 0}100%{background-position:200% 0}}
+.core::after{content:'';position:absolute;bottom:-30px;right:-30px;width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,53,.3),transparent 70%);filter:blur(8px)}
+.core .ico{font-size:26px;margin-bottom:8px;display:inline-block;filter:drop-shadow(0 0 12px rgba(255,107,53,.6))}
+.core .num{font-size:40px;font-weight:900;color:var(--lava2);line-height:1.1;text-shadow:0 0 30px rgba(255,159,92,.45)}
+.core .num small{font-size:13px;color:var(--dim);font-weight:600}
+.core .lbl{font-size:11.5px;color:var(--dim);margin-top:3px}
+.core .tag{position:absolute;top:12px;left:12px;font-size:9px;font-weight:800;padding:2px 9px;border-radius:99px;
+  background:rgba(255,105,77,.15);border:1px solid rgba(255,105,77,.35);color:#ffb08a}
+.core .tag.g{background:rgba(126,217,160,.13);border-color:rgba(126,217,160,.3);color:var(--green)}
+/* ===== main ===== */
+.main{max-width:620px;margin:0 auto;padding:8px 16px 10px;position:relative;z-index:1}
+.stitle{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:var(--ember2);margin:16px 0 10px}
+.stitle i{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+/* ===== پنل ===== */
+.panel{position:relative;border-radius:20px;padding:16px;margin-bottom:14px;background:#120b08;
+  border:1px solid rgba(255,107,53,.28);overflow:hidden;
+  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+.panel .glow{position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--ember),transparent);opacity:.7}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ph h3{font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:8px;color:#ffd9b8}
+.ph .sub{font-size:9.5px;color:var(--dim)}
+.mrow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(255,107,53,.14);font-size:13px}
+.mrow:last-child{border:none}
+.mrow .n{display:flex;align-items:center;gap:8px}
+.mrow .hot{width:22px;height:4px;border-radius:99px;background:linear-gradient(90deg,#ff6b35,#ffdf8e);box-shadow:0 0 8px rgba(255,107,53,.7)}
+.mrow .cold{width:22px;height:4px;border-radius:99px;background:linear-gradient(90deg,#4a3d52,#68758a)}
+.mrow small{font-size:9px;color:#d8916a;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.25);padding:1px 7px;border-radius:99px}
+.mrow .q{font-weight:900;font-variant-numeric:tabular-nums;color:var(--lava2);text-shadow:0 0 10px rgba(255,159,92,.3)}
+.mrow .q.hot{color:var(--red)}
+/* parts — بلوک‌های ذوب */
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.part{border-radius:16px;padding:13px 4px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#221a14,#140d09);border:1px solid rgba(255,107,53,.25)}
+.part::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#ff9f5c,transparent)}
+.part b{display:block;font-size:21px;font-weight:900;color:var(--lava2)}
+.part b.d{font-size:13px;color:var(--green)}
+.part span{font-size:9px;color:var(--dim)}
+/* نوار پایین — کوره */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;padding:8px 10px calc(9px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#170e09,#0a0605);border-top:1px solid rgba(255,107,53,.45);
+  box-shadow:0 0 30px rgba(255,107,5,.15)}
+.nbtn{flex:1;background:none;border:none;color:#7a5a48;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-family:var(--font);font-size:9.5px;font-weight:700;padding:6px 4px;cursor:pointer;border-radius:12px;transition:color .3s}
+.nbtn svg{width:21px;height:21px}
+.nbtn.on{color:var(--lava2);text-shadow:0 0 12px rgba(255,159,92,.6)}
+.nbtn.on svg{filter:drop-shadow(0 0 8px rgba(255,107,53,.8))}
+.nbtn.on::before{content:'';display:block;width:18px;height:3px;border-radius:99px;background:var(--ember);box-shadow:0 0 10px var(--ember);margin-bottom:1px}
+</style>
+</head>
+<body>
+
+<div class="embers" aria-hidden="true">
+  <span class="ember"></span><span class="ember"></span><span class="ember"></span>
+  <span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span>
+</div>
+
+<header class="hdr">
+  <div class="brand" style="display:flex;align-items:center;gap:11px">
+    <span class="flame"></span>
+    <div><h1>فورج‌نوت</h1><span>کوره‌ی خلاقیت تو</span></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <span style="font-size:9.5px;color:var(--dim)">۱۸ مرداد ۱۴۰۴</span>
+    <span style="width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)"></span>
+  </div>
+</header>
+
+<div class="core-grid">
+  <div class="core">
+    <span class="tag">این هفته</span>
+    <div class="ico">📝</div>
+    <div class="num">۱۲</div>
+    <div class="lbl">یادداشت کل</div>
+  </div>
+  <div class="core">
+    <span class="tag" style="color:#ffb08a">الویت</span>
+    <div class="ico">🛒</div>
+    <div class="num" style="color:var(--red)">۴<small> مورد</small></div>
+    <div class="lbl">نیاز خرید</div>
+  </div>
+  <div class="core">
+    <span class="tag g">انبار</span>
+    <div class="ico">🏪</div>
+    <div class="num">۲۴</div>
+    <div class="lbl">موجودی</div>
+  </div>
+  <div class="core">
+    <span class="tag g">این ماه</span>
+    <div class="ico">📦</div>
+    <div class="num">۳</div>
+    <div class="lbl">مجسمه ساخته‌شده</div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="stitle"><i></i> وضعیت آتش کارگاه</div>
+
+  <div class="panel">
+    <div class="ph"><h3>🧯 مواد داغ</h3><span class="sub">نیازمند خرید</span></div>
+    <div class="mrow"><div class="n"><span class="hot"></span><b>مهره چشم مگس</b><small>مهره</small></div><span class="q hot">۷ عدد</span></div>
+    <div class="mrow"><div class="n"><span class="hot"></span><b>الکترود جوش</b><small>جوش</small></div><span class="q hot">۲ بسته</span></div>
+    <div class="mrow"><div class="n"><span class="hot"></span><b>لوله ۳۰ میل</b><small>لوله</small></div><span class="q">۳ متر</span></div>
+    <div class="mrow"><div class="n"><span class="hot"></span><b>ورق مس</b><small>مس</small></div><span class="q">۱ ورق</span></div>
+    <div class="glow"></div>
+  </div>
+
+  <div class="panel" style="border-radius:20px">
+    <div class="ph"><h3>🏆 مجسمه‌های ذوب‌شده</h3><span class="sub">مقایسه ماهانه</span></div>
+    <div class="parts">
+      <div class="part"><b>۳</b><span>این ماه</span></div>
+      <div class="part"><b>۲</b><span>ماه قبل</span></div>
+      <div class="part"><b class="d">▲ +۱</b><span>تغییر</span></div>
+      <div class="part"><b>۹</b><span>مجموع</span></div>
+    </div>
+    <div class="glow"></div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><h3>🔥 دمای هر بخش</h3><span class="sub">حجم فعالیت</span></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:10.5px;color:var(--dim);width:62px">کار روزانه</span><div style="flex:1;height:14px;background:#0d0806;border-radius:7px;overflow:hidden;border:1px solid rgba(255,107,53,.2)"><div style="width:90%;height:100%;border-radius:7px;background:linear-gradient(90deg,#cf4a1f,#ff6b35,#ffdf8e);box-shadow:0 0 12px rgba(255,107,53,.5)"></div></div><b style="font-size:11px;color:var(--lava2)">۸</b></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:10.5px;color:var(--dim);width:62px">خرید</span><div style="flex:1;height:14px;background:#1d0d06;border-radius:7px;overflow:hidden;border:1px solid rgba(255,107,53,.2)"><div style="width:55%;height:100%;border-radius:7px;background:linear-gradient(90deg,#b0451f,#ff6b35,#ffb35c)"></div></div><b style="font-size:11px">۳</b></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:10.5px;color:var(--dim);width:62px">ایده</span><div style="flex:1;height:14px;background:#1d0d06;border-radius:7px;overflow:hidden;border:1px solid rgba(255,107,53,.2)"><div style="width:30%;height:100%;border-radius:7px;background:linear-gradient(90deg,#b0451c,#ff6a1f,#ffa24d)"></div></div><b style="font-size:11px">۱</b></div>
+    </div>
+    <div class="glow"></div>
+  </div>
+</main>
+
+<nav class="nav">
+  <button class="nbtn on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>داشبورد</button>
+  <button class="nbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>یادداشت</button>
+  <button class="nbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 19H15a3 3 0 003-3v-8"/></svg>مواد</button>
+  <button class="nbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>مجسمه</button>
+</nav>
+
+</body>
+</html>

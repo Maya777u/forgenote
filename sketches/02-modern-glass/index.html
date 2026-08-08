@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeNote — قالب ۲: مدرن شیک</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+:root{
+  --bg:#0e1016; --bg2:#12151d; --card:#171b24; --card2:#1d2230;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
+  --acc:#7c6cff; --acc2:#a78bfa; --acc3:#4ade80;
+  --text:#eef1f8; --dim:#8b93a7; --dim2:#5b6275;
+  --green:#34d399; --red:#f87171; --blue:#60a5fa; --amber:#fbbf24;
+  --r:18px; --font:'Vazirmatn',sans-serif;
+}
+body{ font-family:var(--font); background:
+  radial-gradient(800px 480px at 90% -8%, rgba(124,108,255,.14), transparent 60%),
+  radial-gradient(600px 400px at 0% 108%, rgba(74,222,128,.06), transparent 55%),
+  var(--bg);
+  color:var(--text); min-height:100vh; line-height:1.7; overflow-x:hidden; padding-bottom:96px; }
+/* ===== header ===== */
+.hdr{ position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:14px 18px; background:rgba(14,16,22,.8); backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line); }
+.brand{ display:flex; align-items:center; gap:11px; }
+.logo{ width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,var(--acc),#4c3fd6); box-shadow:0 4px 18px rgba(124,108,255,.4); }
+.logo svg{ width:22px; height:22px; color:#fff; }
+.brand h1{ font-size:19px; font-weight:900; }
+.brand span{ font-size:10.5px; color:var(--dim); display:block; margin-top:-4px; }
+.hdr-btns{ display:flex; gap:8px; }
+.av{ width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#2a3042,#1a1f2e);
+  border:2px solid var(--acc); display:flex; align-items:center; justify-content:center; font-size:15px; }
+/* ===== main ===== */
+.main{ max-width:640px; margin:0 auto; padding:18px 16px; }
+.greet h2{ font-size:23px; font-weight:900; }
+.greet p{ font-size:12.5px; color:var(--dim); }
+/* ===== hero banner ===== */
+.hero{ position:relative; overflow:hidden; border-radius:22px; padding:20px; margin:16px 0;
+  background:linear-gradient(135deg,#232a3d 0%,#171c2b 55%,#131722 100%);
+  border:1px solid var(--line2);
+  box-shadow:0 14px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07); }
+.hero::before{ content:''; position:absolute; top:-60px; left:-40px; width:200px; height:200px; border-radius:50%;
+  background:radial-gradient(circle, rgba(124,108,255,.3), transparent 70%); filter:blur(10px); }
+.hero h3{ font-size:16px; font-weight:900; margin-bottom:4px; position:relative; }
+.hero p{ font-size:12px; color:var(--dim); position:relative; }
+.hero .cta{ display:inline-flex; align-items:center; gap:6px; margin-top:12px; position:relative;
+  font-size:12.5px; font-weight:800; color:#fff;
+  background:linear-gradient(135deg,var(--acc),#4c3fd6); padding:9px 18px; border-radius:12px;
+  box-shadow:0 6px 20px rgba(124,108,255,.4); cursor:pointer; transition:transform .15s; }
+.hero .cta:active{ transform:scale(.96); }
+/* ===== stats ===== */
+.stats{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+.stat{ border-radius:var(--r); padding:16px 15px;
+  background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--line); box-shadow:0 8px 24px rgba(0,0,0,.35);
+  transition:transform .18s, border-color .25s, box-shadow .25s; cursor:pointer; }
+.stat:hover{ transform:translateY(-3px); border-color:var(--line2); box-shadow:0 12px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(124,108,255,.2); }
+.stat .top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.stat .ico{ width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px;
+  background:linear-gradient(145deg, rgba(124,108,255,.18), rgba(124,108,255,.05)); border:1px solid rgba(124,108,255,.25); }
+.stat .num{ font-size:28px; font-weight:900; line-height:1.2; }
+.stat .lbl{ font-size:11.5px; color:var(--dim); }
+.trend{ font-size:10px; font-weight:800; padding:3px 8px; border-radius:99px; }
+.trend.up{ background:rgba(52,211,153,.12); color:var(--green); }
+.trend.warn{ background:rgba(248,113,113,.12); color:var(--red); }
+/* ===== panels ===== */
+.panel{ border-radius:var(--r); padding:16px; margin-bottom:14px;
+  background:linear-gradient(160deg,var(--card),var(--bg2));
+  border:1px solid var(--line); box-shadow:0 6px 18px rgba(0,0,0,.25); }
+.ph{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.ph h3{ font-size:14.5px; font-weight:800; display:flex; align-items:center; gap:8px; }
+.ph .sub{ font-size:10.5px; color:var(--dim2); }
+/* need list — glass rows */
+.need-row{ display:flex; align-items:center; justify-content:space-between; padding:10px 12px; margin-bottom:8px;
+  background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; font-size:13px;
+  transition:border-color .2s, background .2s; }
+.need-row:hover{ border-color:var(--line2); background:rgba(255,255,255,.05); }
+.need-row:last-child{margin-bottom:0}
+.need-row .n{ display:flex; align-items:center; gap:9px; }
+.chip{ font-size:10px; font-weight:800; color:var(--blue); background:rgba(96,165,250,.1); border:1px solid rgba(96,165,250,.25); padding:1px 8px; border-radius:99px; }
+.qty{ font-weight:900; }
+.qty.warn{ color:var(--red); }
+/* products */
+.pcells{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.pcell{ text-align:center; padding:13px 4px; border-radius:14px;
+  background:linear-gradient(160deg,var(--card2),var(--card)); border:1px solid var(--line); }
+.pcell b{ display:block; font-size:21px; font-weight:900; }
+.pcell b.diff{ font-size:15px; color:var(--green); }
+.pcell span{ font-size:10.5px; color:var(--dim); }
+/* cat bars — soft */
+.cat{ display:grid; grid-template-columns:74px 1fr 30px; gap:10px; align-items:center; padding:6px 0; }
+.cat .cn{ font-size:12px; color:var(--dim); }
+.bar{ height:8px; background:rgba(255,255,255,.06); border-radius:99px; overflow:hidden; }
+.fill{ height:100%; border-radius:99px; background:linear-gradient(90deg,var(--acc),var(--acc2)); transition:width .8s; }
+.cat b{ font-size:12px; text-align:left; }
+/* ===== bottom nav — floating pill ===== */
+.nav{ position:fixed; bottom:14px; right:50%; transform:translateX(50%); z-index:50; display:flex;
+  background:rgba(18,21,29,.9); backdrop-filter:blur(20px);
+  border:1px solid var(--line2); border-radius:24px; padding:7px 10px;
+  box-shadow:0 12px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(124,108,255,.08); }
+.nbtn{ background:none; border:none; color:var(--dim2); cursor:pointer; display:flex; flex-direction:column;
+  align-items:center; gap:3px; font-family:var(--font); font-size:10px; padding:6px 13px; border-radius:18px;
+  transition:color .25s, background .25s; }
+.nbtn svg{ width:21px; height:21px; }
+.nbtn.on{ color:#fff; background:linear-gradient(135deg,var(--acc),#4c3fd6); box-shadow:0 4px 16px rgba(124,108,255,.45); }
+.nbtn.on svg{ filter:drop-shadow(0 0 5px rgba(255,255,255,.4)); }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+        <line x1="12" y1="1.5" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22.5"/>
+        <line x1="1.5" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22.5" y2="12"/>
+        <line x1="4.2" y1="4.2" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.8" y2="19.8"/>
+        <line x1="4.2" y1="19.8" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.8" y2="4.2"/>
+      </svg>
+    </div>
+    <div><h1>فورج‌نوت</h1><span>دفترچه هوشمند کارگاه</span></div>
+  </div>
+  <div class="hdr-btns"><div class="av">⚙️</div></div>
+</header>
+
+<main class="main">
+  <div class="greet">
+    <h2>شب بخیر، استاد 🌙</h2>
+    <p>وضعیت کارگاهت — یک نگاه بنداز</p>
+  </div>
+
+  <div class="hero">
+    <h3>🔧 این هفته ۳ یادداشت جدید داشتی</h3>
+    <p>۲ مورد نیاز خرید ثبت شد. باهاشون چیکار کنیم؟</p>
+    <div class="cta">مشاهده یادداشت‌ها ←</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="top"><div class="ico">📝</div><span class="trend up">+۳</span></div>
+      <div class="num">۱۲</div><div class="lbl">یادداشت کل</div>
+    </div>
+    <div class="stat">
+      <div class="top"><div class="ico">🛒</div><span class="trend warn">۷ عدد</span></div>
+      <div class="num" style="color:var(--red)">۴</div><div class="lbl">نیاز خرید</div>
+    </div>
+    <div class="stat">
+      <div class="top"><div class="ico">🏪</div></div>
+      <div class="num">۲۴</div><div class="lbl">موجودی انبار</div>
+    </div>
+    <div class="stat">
+      <div class="top"><div class="ico">📦</div><span class="trend up">▲ +۱</span></div>
+      <div class="num">۳</div><div class="lbl">ساختهٔ این ماه</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><h3>🧾 مواد: موجودی و نیاز</h3><span class="sub">جمع کل یادداشت‌ها</span></div>
+    <div class="need-row"><div class="n"><span>مهره چشم مگس</span><span class="chip">مهره</span></div><span class="qty warn">۷ عدد</span></div>
+    <div class="need-row"><div class="n"><span>الکترود جوش</span><span class="chip">جوش</span></div><span class="qty">۲ بسته</span></div>
+    <div class="need-row"><div class="n"><span>لوله ۳۰ میل</span><span class="chip">لوله</span></div><span class="qty">۳ متر</span></div>
+    <div class="need-row"><div class="n"><span>ورق مس</span><span class="chip">مس</span></div><span class="qty">۱ ورق</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><h3>📦 مجسمه‌های ساخته‌شده</h3><span class="sub">مقایسه ماهانه</span></div>
+    <div class="pcells">
+      <div class="pcell"><b>۳</b><span>این ماه</span></div>
+      <div class="pcell"><b>۲</b><span>ماه قبل</span></div>
+      <div class="pcell"><b class="diff">▲ +۱</b><span>تغییر</span></div>
+      <div class="pcell"><b>۹</b><span>مجموع</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><h3>🏷️ دسته‌بندی یادداشت‌ها</h3><span class="sub">تحلیل خودکار</span></div>
+    <div class="cat"><span class="cn">کار روزانه</span><div class="bar"><div class="fill" style="width:90%"></div></div><b>۸</b></div>
+    <div class="cat"><span class="cn">خرید</span><div class="bar"><div class="fill" style="width:55%"></div></div><b>۳</b></div>
+    <div class="cat"><span class="cn">ایده</span><div class="bar"><div class="fill" style="width:30%"></div></div><b>۱</b></div>
+  </div>
+</main>
+
+<nav class="nav">
+  <button class="nbtn on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+    داشبورد
+  </button>
+  <button class="nbtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    یادداشت
+  </button>
+  <button class="nbtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 19H15a3 3 0 003-3v-8"/></svg>
+    مواد
+  </button>
+  <button class="nbtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+    مجسمه‌ها
+  </button>
+</nav>
+
+</body>
+</html>

@@ -1,6 +1,7 @@
 /* ============================================================
- * ForgeNote — اپ اصلی
- * صفحات: dashboard / notes / materials / products
+ * ForgeNote v3 — اپ اصلی (تم کنسول ابزار دقیق)
+ * صفحات: dashboard / notes / materials / products / settings
+ * قابلیت‌ها: گیج‌ها، بکاپ/بازیابی JSON، سینک گیت‌هاب، نمودار هفتگی
  * ============================================================ */
 (function () {
   'use strict';
@@ -15,8 +16,12 @@
     materials: [],
     products: [],
     pendingSuggestions: [],
-    deferredPrompt: null
+    deferredPrompt: null,
+    gh: { user: '', token: '', repo: '' }
   };
+
+  const STORES = ['notes', 'materials', 'products', 'purchases', 'meta'];
+  const GH_DATA_FILE = 'forgenote-data.json';
 
   /* ---------------- Toast ---------------- */
   let toastTimer = null;
@@ -34,7 +39,7 @@
     $$('.view').forEach(function (v) { v.classList.remove('active'); });
     const target = $('#view-' + name);
     if (target) target.classList.add('active');
-    $$('.nav-btn').forEach(function (b) {
+    $$('.nbtn').forEach(function (b) {
       b.classList.toggle('active', b.dataset.view === name);
     });
     renderAll();
@@ -43,22 +48,25 @@
   /* ---------------- Init ---------------- */
   async function init() {
     bindEvents();
-    // اسپلش
     setTimeout(hideSplash, 900);
 
     try { await DB.open(); } catch (e) { toast('خطا در باز کردن دیتابیس', 'err'); return; }
+    // تنظیمات گیت‌هاب از meta
+    state.gh = {
+      user: (await DB.getMeta('gh_user', '')), 
+      token: (await DB.getMeta('gh_token', '')),
+      repo: (await DB.getMeta('gh_repo', ''))
+    };
     await loadAll();
-    // PWA
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(function () {});
     }
-    // دکمه نصب
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       state.deferredPrompt = e;
       $('#installBtn').hidden = false;
     });
-    // وضعیت آنلاین
     const dot = $('#onlineDot');
     function upd() { dot.classList.toggle('off', !navigator.onLine); }
     window.addEventListener('online', upd);
@@ -67,16 +75,23 @@
 
     renderAll();
     greeting();
+    updateHdrDate();
+    updateGhStatus();
   }
 
   function greeting() {
     const h = new Date().getHours();
-    let g = 'سلام 👋';
-    if (h < 12) g = 'صبح بخیر ☀️';
-    else if (h < 17) g = 'ظهر بخیر 🌤️';
-    else if (h < 21) g = 'عصر بخیر 🌆';
-    else g = 'شب بخیر 🌙';
+    let g = 'سلام استاد 👋';
+    if (h < 12) g = 'صبح بخیر استاد ☀️';
+    else if (h < 17) g = 'ظهر بخیر استاد 🌤️';
+    else if (h < 21) g = 'عصر بخیر استاد 🌆';
+    else g = 'شب بخیر استاد 🌙';
     $('#greetingText').textContent = g;
+  }
+
+  function updateHdrDate() {
+    const el = $('#hdrDate');
+    if (el) el.textContent = JDate.str(new Date().toISOString().slice(0, 10));
   }
 
   function hideSplash() {
@@ -93,11 +108,9 @@
   }
 
   function bindEvents() {
-    // ناوبری
-    $$('.nav-btn').forEach(function (b) {
+    $$('.nbtn').forEach(function (b) {
       b.addEventListener('click', function () { switchView(b.dataset.view); });
     });
-    // مودال‌ها
     $$('[data-open-modal]').forEach(function (btn) {
       btn.addEventListener('click', function () { openModal(btn.dataset.openModal); });
     });
@@ -107,15 +120,12 @@
     $$('.modal').forEach(function (m) {
       m.addEventListener('click', function (e) { if (e.target === m) closeModal(m.id); });
     });
-    // فرم‌ها
     $('#noteForm').addEventListener('submit', saveNoteForm);
     $('#materialForm').addEventListener('submit', saveMaterialForm);
     $('#productForm').addEventListener('submit', saveProductForm);
     $('#confirmYes').addEventListener('click', doConfirmDelete);
-    // جستجو
     $('#noteSearch').addEventListener('input', renderNotes);
     $('#materialSearch').addEventListener('input', renderMaterials);
-    // فیلتر مواد
     $$('.seg-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         state.matFilter = b.dataset.seg;
@@ -123,7 +133,6 @@
         renderMaterials();
       });
     });
-    // نصب
     $('#installBtn').addEventListener('click', function () {
       if (state.deferredPrompt) {
         state.deferredPrompt.prompt();
@@ -131,6 +140,16 @@
         $('#installBtn').hidden = true;
       }
     });
+
+    // ———— تنظیمات: بکاپ ————
+    $('#btnBackup').addEventListener('click', doBackup);
+    $('#btnRestore').addEventListener('click', function () { $('#restoreFile').click(); });
+    $('#restoreFile').addEventListener('change', doRestore);
+
+    // ———— تنظیمات: گیت‌هاب ————
+    $('#btnGhSave').addEventListener('click', ghSave);
+    $('#btnGhSync').addEventListener('click', ghSync);
+    $('#btnGhClear').addEventListener('click', ghClear);
   }
 
   /* ---------------- Modal helpers ---------------- */
@@ -141,78 +160,92 @@
    * RENDER
    * ============================================================ */
   function renderAll() {
-    renderDashboard();
+    renderDashStats();
+    renderDashMaterials();
+    renderDashProducts();
+    renderDashCats();
+    renderWeekChart();
+    renderWarnbar();
     renderNotes();
     renderMaterials();
     renderProducts();
   }
 
-  /* ---------------- Dashboard ---------------- */
-  function renderDashboard() {
-    renderDashStats();
-    renderDashMaterials();
-    renderDashProducts();
-    renderDashCats();
+  /* ---------------- گیج‌ها ---------------- */
+  function gaugeSVG(hue) {
+    return '<svg class="gauge-svg" viewBox="0 0 120 120">' +
+      '<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d321d"/><stop offset="1" stop-color="#18120c"/></linearGradient></defs>' +
+      '<circle cx="60" cy="60" r="48" fill="url(#gg)" stroke="#5a4a28" stroke-width="2"/>' +
+      '<path d="M 22 84 A 48 48 0 0 1 98 84" fill="none" stroke="' + hue + '" stroke-width="5" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M 60 60 L ' + p + '" stroke="#e8c56a" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="60" r="5" fill="#e8c56a"/></svg>';
   }
 
   function renderDashStats() {
-    const now = new Date();
-    const weekAgo = new Date(now - 7 * 86400000).toISOString().slice(0, 10);
-    const notesThisWeek = state.notes.filter(function (n) { return (n.date || '') >= weekAgo; }).length;
-    const productsThisMonth = state.products.filter(function (p) {
-      return JDate.monthKey(p.date) === JDate.currentMonthKey();
-    }).length;
     const needQty = state.materials
       .filter(function (m) { return m.status === 'need'; })
       .reduce(function (a, m) { return a + m.qty; }, 0);
     const invQty = state.materials
       .filter(function (m) { return m.status === 'inventory'; })
       .reduce(function (a, m) { return a + m.qty; }, 0);
+    const productsThisMonth = state.products.filter(function (p) {
+      return JDate.monthKey(p.date) === JDate.currentMonthKey();
+    }).length;
 
-    $('#statGrid').innerHTML = [
-      statCard('📝', state.notes.length, 'یادداشت کل', 'notes'),
-      statCard('🛒', needQty, 'نیاز خرید (عدد)', 'materials'),
-      statCard('🏪', invQty, 'موجودی (عدد)', 'materials'),
-      statCard('📦', productsThisMonth, 'ساختهٔ این ماه', 'products')
-    ].join('');
-    $$('#statGrid .stat-card').forEach(function (c) {
-      c.addEventListener('click', function () { switchView(c.dataset.go); });
+    const gauges = [
+      { lbl: 'یادداشت‌ها', val: state.notes.length, sub: 'کل یادداشت', hue: '#5cb85c', p: '82 40' },
+      { lbl: 'نیاز خرید', val: needQty, sub: 'مورد', hue: '#d9534f', p: '38 44' },
+      { lbl: 'موجودی', val: invQty, sub: 'قلم کالا', hue: '#e0a830', p: '64 30' },
+      { lbl: 'این ماه', val: productsThisMonth, sub: 'مجسمه', hue: '#5cb85c', p: '74 34' }
+    ];
+
+    $('#gaugeGrid').innerHTML = gauges.map(function (g) {
+      return '<div class="gwrap">' +
+        '<div class="glabel">' + g.lbl + '</div>' +
+        '<svg class="gauge-svg" viewBox="0 0 120 120">' +
+        '<defs><linearGradient id="gg' + g.lbl + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d321d"/><stop offset="1" stop-color="#18120c"/></linearGradient></defs>' +
+        '<circle cx="60" cy="60" r="48" fill="url(#gg' + g.lbl + ')" stroke="#5a4a28" stroke-width="2"/>' +
+        '<path d="M 22 84 A 48 48 0 0 1 98 84" fill="none" stroke="' + g.hue + '" stroke-width="5" stroke-linecap="round" opacity=".7"/>' +
+        '<path d="M 60 60 L ' + g.p + '" stroke="#e8c56a" stroke-width="3.5" stroke-linecap="round"/>' +
+        '<circle cx="60" cy="60" r="5" fill="#e8c56a"/></svg>' +
+        '<div class="gval" style="color:' + (g.lbl === 'نیاز خرید' && g.val > 0 ? '#d9534f' : '') + '">' + JDate.toFa(g.val) + '</div>' +
+        '<div class="gsub">' + g.sub + '</div></div>';
+    }).join('');
+
+    $$('#gaugeGrid .gwrap').forEach(function (el, i) {
+      el.addEventListener('click', function () {
+        switchView(i === 0 ? 'notes' : (i === 3 ? 'products' : 'materials'));
+      });
     });
-  }
-  function statCard(icon, num, label, go) {
-    return '<div class="stat-card" data-go="' + go + '">' +
-      '<div class="stat-icon">' + icon + '</div>' +
-      '<div class="stat-num">' + JDate.toFa(num) + '</div>' +
-      '<div class="stat-label">' + label + '</div></div>';
   }
 
   async function renderDashMaterials() {
     const sum = await DB.getInventorySummary();
     const inv = sum.inventory || {}, need = sum.need || {}, cons = sum.consumed || {};
-    const invEntries = Object.entries(inv).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
-    const needEntries = Object.entries(need).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
-    const consEntries = Object.entries(cons).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4);
+    const invEntries = Object.entries(inv).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4);
+    const needEntries = Object.entries(need).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4);
+    const consEntries = Object.entries(cons).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 2);
 
     let html = '';
     if (!invEntries.length && !needEntries.length && !consEntries.length) {
-      html = '<div class="empty">هنوز مادی ثبت نشده. از بخش «مواد» شروع کن 🔩</div>';
+      html = '<div class="empty small">هنوز مادی ثبت نشده. از بخش «مواد» شروع کن 🔩</div>';
     } else {
       if (needEntries.length) {
-        html += '<div class="dash-sec-title">🛒 نیاز به خرید:</div>';
+        html += '<div class="dash-sec-title">🛒 NEED — نیاز به خرید:</div>';
         html += needEntries.map(function (e) {
-          return '<div class="dash-mat"><span>' + esc(e[0]) + '</span><span class="mat-qty need">' + JDate.toFa(e[1]) + '</span></div>';
+          return '<div class="mrow"><div class="n"><b>' + esc(e[0]) + '</b></div><span class="q need">' + JDate.toFa(e[1]) + '</span></div>';
         }).join('');
       }
       if (invEntries.length) {
-        html += '<div class="dash-sec-title">🏪 موجودی انبار:</div>';
+        html += '<div class="dash-sec-title">🏪 INV — موجودی انبار:</div>';
         html += invEntries.map(function (e) {
-          return '<div class="dash-mat"><span>' + esc(e[0]) + '</span><span class="mat-qty inv">' + JDate.toFa(e[1]) + '</span></div>';
+          return '<div class="mrow"><div class="n"><b>' + esc(e[0]) + '</b></div><span class="q inv">' + JDate.toFa(e[1]) + '</span></div>';
         }).join('');
       }
       if (consEntries.length) {
-        html += '<div class="dash-sec-title">♻️ مصرف‌شده:</div>';
+        html += '<div class="dash-sec-title">♻️ CON — مصرف‌شده:</div>';
         html += consEntries.map(function (e) {
-          return '<div class="dash-mat"><span>' + esc(e[0]) + '</span><span class="mat-qty cons">' + JDate.toFa(e[1]) + '</span></div>';
+          return '<div class="mrow"><div class="n"><b>' + esc(e[0]) + '</b></div><span class="q cons">' + JDate.toFa(e[1]) + '</span></div>';
         }).join('');
       }
     }
@@ -228,11 +261,11 @@
     const diffTxt = diff > 0 ? '▲ +' + JDate.toFa(diff) : (diff < 0 ? '▼ ' + JDate.toFa(diff) : '—');
 
     $('#dashProducts').innerHTML =
-      '<div class="prod-stat-row">' +
-      '<div class="prod-cell"><span class="prod-num">' + JDate.toFa(curCount) + '</span><span class="prod-label">این ماه</span></div>' +
-      '<div class="prod-cell"><span class="prod-num">' + JDate.toFa(prevCount) + '</span><span class="prod-label">ماه قبل</span></div>' +
-      '<div class="prod-cell"><span class="prod-num diff">' + diffTxt + '</span><span class="prod-label">تغییر</span></div>' +
-      '<div class="prod-cell"><span class="prod-num">' + JDate.toFa(total) + '</span><span class="prod-label">مجموع</span></div>' +
+      '<div class="parts">' +
+      '<div class="part"><b>' + JDate.toFa(curCount) + '</b><span>این ماه</span></div>' +
+      '<div class="part"><b>' + JDate.toFa(prevCount) + '</b><span>ماه قبل</span></div>' +
+      '<div class="part"><b class="d">' + diffTxt + '</b><span>تغییر</span></div>' +
+      '<div class="part"><b>' + JDate.toFa(total) + '</b><span>مجموع</span></div>' +
       '</div>';
   }
 
@@ -250,12 +283,59 @@
       const max = entries[0][1];
       html = entries.map(function (e) {
         const pct = Math.max(8, Math.round(e[1] / max * 100));
-        return '<div class="cat-row"><span class="cat-name">' + esc(e[0]) + '</span>' +
+        return '<div class="cat"><span class="cn">' + esc(e[0]) + '</span>' +
           '<div class="cat-bar"><div class="cat-fill" style="width:' + pct + '%"></div></div>' +
-          '<span class="cat-count">' + JDate.toFa(e[1]) + '</span></div>';
+          '<b>' + JDate.toFa(e[1]) + '</b></div>';
       }).join('');
     }
     $('#dashCats').innerHTML = html;
+  }
+
+  /* ---------------- ویجت فعالیت هفتگی ---------------- */
+  function renderWeekChart() {
+    const panel = $('#weekPanel');
+    const today = new Date();
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(today - i * 86400000);
+      days.push(d.toISOString().slice(0, 10));
+    }
+    const counts = days.map(function (d) {
+      return state.notes.filter(function (n) { return (n.date || '') === d; }).length;
+    });
+    const hasAny = counts.some(function (c) { return c > 0; });
+    if (!hasAny) { panel.style.display = 'none'; return; }
+    panel.style.display = 'block';
+
+    const max = Math.max.apply(null, counts.concat([1]));
+    const names = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+    $('#weekChart').innerHTML = counts.map(function (c, i) {
+      const h = Math.max(4, Math.round(c / max * 100));
+      const todayCls = i === 6 ? ' today' : '';
+      return '<div class="wk-col' + todayCls + '">' +
+        '<div class="wk-bar" style="height:' + h + '%" title="' + JDate.toFa(c) + ' یادداشت"></div>' +
+        '<span class="wk-lbl">' + names[i] + '</span></div>';
+    }).join('');
+  }
+
+  /* ---------------- نوار هشدار ---------------- */
+  function renderWarnbar() {
+    const needQty = state.materials
+      .filter(function (m) { return m.status === 'need'; })
+      .reduce(function (a, m) { return a + m.qty; }, 0);
+    $('#warnNeed').textContent = 'نیاز خرید: ' + JDate.toFa(needQty);
+
+    // ماده‌ای که نیاز خریدش بالاتر از موجودیه → هشدار
+    const low = state.materials.find(function (m) {
+      return m.status === 'need' && m.qty >= 5;
+    });
+    const wrap = $('#warnLowWrap');
+    if (low) {
+      wrap.style.display = 'flex';
+      $('#warnLow').textContent = low.name + ' تمام شد';
+    } else {
+      wrap.style.display = 'none';
+    }
   }
 
   /* ---------------- Notes ---------------- */
@@ -383,7 +463,6 @@
    * FORM SUBMIT
    * ============================================================ */
 
-  /* ---- یادداشت (با تشخیص خودکار مواد) ---- */
   async function saveNoteForm(e) {
     e.preventDefault();
     const id = +$('#noteId').value;
@@ -395,7 +474,6 @@
     const text = (title + ' ' + body).trim();
 
     if (!text) { toast('متن یادداشت خالیه', 'err'); return; }
-
     const category = catSel || Analyzer.categorize(text);
 
     const note = {
@@ -414,7 +492,6 @@
     $('#noteForm').reset();
     $('#noteId').value = '';
 
-    // تشخیص مواد → پیشنهاد (هیبریدی)
     const detected = Analyzer.detectMaterials(text);
     if (detected.length) {
       state.pendingSuggestions = detected.map(function (d) {
@@ -458,7 +535,6 @@
 
   async function confirmSuggestions() {
     for (const s of state.pendingSuggestions) {
-      // اگر همین ماده در «نیاز خرید» هست → جمع کن
       const exist = state.materials.find(function (m) {
         return m.name === s.name && m.status === 'need';
       });
@@ -486,7 +562,6 @@
     $('#suggestBar').innerHTML = '';
   }
 
-  /* ---- ماده ---- */
   async function saveMaterialForm(e) {
     e.preventDefault();
     const id = +$('#materialId').value;
@@ -513,7 +588,6 @@
     renderAll();
   }
 
-  /* ---- محصول ---- */
   async function saveProductForm(e) {
     e.preventDefault();
     const id = +$('#productId').value;
@@ -591,7 +665,6 @@
     openModal('productModal');
   }
 
-  /* ---- حذف با تأیید ---- */
   let confirmCb = null;
   function askDelete(store, id, text) {
     $('#confirmText').textContent = text;
@@ -606,6 +679,176 @@
         return loadAll();
       }).then(renderAll);
       confirmCb = null;
+    }
+  }
+
+  /* ============================================================
+   * BACKUP / RESTORE
+   * ============================================================ */
+  async function doBackup() {
+    try {
+      const payload = { app: 'forgenote', version: 3, exportedAt: new Date().toISOString() };
+      for (const s of STORES) payload[s] = await DB.getAll(s);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'forgenote-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+      toast('فایل پشتیبان ساخته شد 💾');
+    } catch (err) {
+      toast('خطا در ساخت پشتیبان: ' + err.message, 'err');
+    }
+  }
+
+  async function doRestore(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!data || typeof data !== 'object' || !Array.isArray(data.notes)) {
+        throw new Error('فایل معتبر نیست');
+      }
+      for (const s of STORES) {
+        const items = Array.isArray(data[s]) ? data[s] : [];
+        await DB.clear(s);
+        if (items.length) await DB.bulkPut(s, items);
+      }
+      toast('داده‌ها بازیابی شد ✅');
+      $('#restoreFile').value = '';
+      await loadAll();
+      renderAll();
+      state.gh = { user: await DB.getMeta('gh_user', ''), token: await DB.getMeta('gh_token', ''), repo: await DB.getMeta('gh_repo', '') };
+      updateGhStatus();
+    } catch (err) {
+      toast('بازیابی ناموفق: ' + err.message, 'err');
+    }
+  }
+
+  /* ============================================================
+   * GITHUB SYNC
+   * ============================================================ */
+  function escG(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  async function ghSave() {
+    const user = $('#ghUser').value.trim().replace(/^@/, '');
+    const token = $('#ghToken').value.trim();
+    const repo = $('#ghRepo').value.trim();
+    if (!user || !token || !repo) { toast('همه فیلدها لازمه', 'err'); return; }
+
+    // تست اتصال: GET user
+    try {
+      const res = await fetch('https://api.github.com/user', { headers: { 'Authorization': 'token ' + token } });
+      if (!res.ok) throw new Error('توکن معتبر نیست (' + res.status + ')');
+      await DB.setMeta('gh_user', user);
+      await DB.setMeta('gh_token', token);
+      await DB.setMeta('gh_repo', repo);
+      state.gh = { user: user, token: token, repo: repo };
+      toast('اتصال برقرار شد ✅');
+      updateGhStatus();
+      $('#ghToken').value = '';
+      await ghSync();
+    } catch (err) {
+      toast('خطای اتصال: ' + err.message, 'err');
+      updateGhStatus();
+    }
+  }
+
+  function ghHeaders() {
+    return {
+      'Authorization': 'token ' + state.gh.token,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+  }
+
+  async function ghGet(url) {
+    const res = await fetch(url, { headers: ghHeaders() });
+    if (res.status === 404) return null;
+    if (!res.ok) { const t = await res.text(); throw new Error('خطای ' + res.status); }
+    return res.json();
+  }
+
+  async function ghSync() {
+      if (!state.gh.user || !state.gh.token || !state.gh.repo) { toast('اول اتصال برقرار کن', 'err'); return; }
+      const statusEl = $('#ghStatus');
+      statusEl.textContent = '⏳ در حال سینک...';
+      statusEl.className = 'set-status';
+      try {
+        const payload = { app: 'forgenote', version: 3, syncedAt: new Date().toISOString() };
+        for (const s of STORES) payload[s] = await DB.getAll(s);
+        const body = JSON.stringify(payload);
+
+        // ۱) مخزن وجود دارد؟
+        const repoUrl = 'https://api.github.com/repos/' + state.gh.user + '/' + state.gh.repo;
+        const repo = await ghSyncGet(repoUrl);
+
+        // ۲) فایل وجود دارد؟
+        const fileUrl = repoUrl + '/contents/' + GH_DATA_FILE;
+        const file = await ghSyncGet(fileUrl);
+        const sha = file ? file.sha : null;
+
+        // ۳) آپلود (پایه‌۶۴)
+        const base64 = btoa(unescape(encodeURIComponent(body)));
+        const putBody = { message: 'sync forgenote ' + new Date().toISOString(), content: base64 };
+        if (sha) putBody.sha = sha;
+        let putRes = await fetch(fileUrl, { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(putBody) });
+        if (!putRes.ok && putRes.status !== 422) {
+          throw new Error('آپلود ناموفق (' + putRes.status + ')');
+        }
+        if (putRes.status === 422 && !repo) {
+          // مخزن وجود نداره → بسازش
+          const create = await fetch('https://api.github.com/user/repos', {
+            method: 'POST', headers: ghHeaders(),
+            body: JSON.stringify({ name: state.gh.repo, private: true, description: 'پشتیبان فورج‌نوت' })
+          });
+          if (!create.ok) throw new Error('ساخت مخزن ناموفق (' + create.status + ')');
+          putRes = await fetch(fileUrl, { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(putBody) });
+          if (!putRes.ok) throw new Error('آپلود پس از ساخت مخزن ناموفق (' + putRes.status + ')');
+        }
+        statusEl.textContent = '✅ سینک شد — ' + new Date().toLocaleTimeString('fa-IR');
+        statusEl.className = 'set-status ok';
+        toast('داده‌ها به گیت‌هاب رفت ☁️');
+      } catch (err) {
+        statusEl.textContent = '❌ ' + err.message;
+        statusEl.className = 'set-status err';
+        toast('سینک ناموفق', 'err');
+      }
+    }
+
+  function ghSyncGet(url) {
+    return fetch(url, { headers: ghHeaders() }).then(function (r) {
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error('خطای ' + r.status);
+      return r.json();
+    });
+  }
+
+  async function ghClear() {
+    await DB.setMeta('gh_user', '');
+    await DB.setMeta('gh_token', '');
+    await DB.setMeta('gh_repo', '');
+    state.gh = { user: '', token: '', repo: '' };
+    $('#ghUser').value = '';
+    $('#ghRepo').value = '';
+    updateGhStatus();
+    toast('اتصال قطع شد');
+  }
+
+  function updateGhStatus() {
+    const el = $('#ghStatus');
+    if (state.gh.user && state.gh.repo) {
+      el.textContent = '✅ متصل به ' + state.gh.user + '/' + state.gh.repo;
+      el.className = 'set-status ok';
+      $('#ghUser').value = state.gh.user;
+      $('#ghRepo').value = state.gh.repo;
+    } else {
+      el.textContent = 'متصل نیست';
+      el.className = 'set-status';
     }
   }
 

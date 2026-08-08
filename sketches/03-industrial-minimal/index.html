@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeNote — قالب ۳: صنعتی مینیمال</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+:root{
+  --bg:#0d0e10; --bg2:#131417; --card:#17181c; --card2:#1d1f24;
+  --line:#26282e; --line2:#33363d;
+  --acc:#ff7a45; --acc2:#ffa066;
+  --text:#e8eaee; --dim:#85888f; --dim2:#56585f;
+  --green:#4ade80; --red:#f87171; --blue:#60a5fa; --amber:#fbbf24;
+  --r:14px; --font:'Vazirmatn',sans-serif;
+}
+body{ font-family:var(--font); background:var(--bg); color:var(--text); min-height:100vh;
+  line-height:1.7; overflow-x:hidden; padding-bottom:96px; }
+/* ===== header — flat & minimal ===== */
+.hdr{ position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:13px 16px; background:rgba(13,14,16,.92); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line); }
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand .mark{ font-size:20px; font-weight:900; color:var(--acc); }
+.brand h1{ font-size:16.5px; font-weight:800; letter-spacing:.3px; }
+.brand span{ font-size:10px; color:var(--dim2); display:block; margin-top:-3px; }
+/* ===== main ===== */
+.main{ max-width:640px; margin:0 auto; padding:16px; }
+.greet h2{ font-size:20px; font-weight:800; }
+.greet p{ font-size:12px; color:var(--dim); }
+/* ===== stats — clean grid ===== */
+.stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0; }
+.stat{ border-radius:var(--r); padding:14px; background:var(--card);
+  border:1px solid var(--line); transition:border-color .2s, transform .15s; cursor:pointer; }
+.stat:hover{ border-color:var(--line2); transform:translateY(-2px); }
+.stat .num{ font-size:26px; font-weight:900; }
+.stat .lbl{ font-size:11px; color:var(--dim); margin-top:2px; }
+.stat .num small{ font-size:11px; color:var(--dim); font-weight:600; }
+/* ===== panels ===== */
+.panel{ border-radius:var(--r); padding:15px; margin-bottom:12px; background:var(--card);
+  border:1px solid var(--line); }
+.ph{ display:flex; align-items:center; justify-content:space-between; margin-bottom:11px; }
+.ph h3{ font-size:13.5px; font-weight:800; }
+.ph .sub{ font-size:10px; color:var(--dim2); }
+/* list — minimal rows */
+.row{ display:flex; align-items:center; justify-content:space-between; padding:9px 0;
+  border-bottom:1px solid var(--line); font-size:13px; }
+.row:last-child{ border-bottom:none; }
+.row .n{ display:flex; align-items:center; gap:8px; }
+.dotmark{ width:6px; height:6px; border-radius:2px; background:var(--acc); }
+.qty{ font-weight:800; }
+.qty.warn{ color:var(--red); }
+/* products */
+.pcells{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.pcell{ text-align:center; padding:11px 4px; border-radius:11px; background:var(--bg2);
+  border:1px solid var(--line); }
+.pcell b{ display:block; font-size:19px; font-weight:900; }
+.pcell b.diff{ font-size:14px; color:var(--green); }
+.pcell span{ font-size:10px; color:var(--dim); }
+/* cat bars — flat */
+.cat{ display:grid; grid-template-columns:70px 1fr 28px; gap:10px; align-items:center; padding:5px 0; }
+.cat .cn{ font-size:11.5px; color:var(--dim); }
+.bar{ height:6px; background:var(--bg2); border-radius:99px; overflow:hidden; }
+.fill{ height:100%; border-radius:99px; background:var(--acc); transition:width .8s; }
+.cat b{ font-size:11.5px; text-align:left; }
+/* ===== bottom nav — minimal ===== */
+.nav{ position:fixed; bottom:0; right:0; left:0; z-index:50; display:flex;
+  background:rgba(15,16,18,.97); backdrop-filter:blur(14px);
+  border-top:1px solid var(--line); padding:6px 4px calc(8px + env(safe-area-inset-bottom)); }
+.nbtn{ flex:1; background:none; border:none; color:var(--dim2); cursor:pointer; display:flex;
+  flex-direction:column; align-items:center; gap:3px; font-family:var(--font); font-size:10px;
+  padding:6px 8px; border-radius:10px; transition:color .2s; position:relative; }
+.nbtn svg{ width:21px; height:21px; }
+.nbtn.on{ color:var(--acc); }
+.nbtn.on::before{ content:''; position:absolute; top:-6px; width:20px; height:2px; background:var(--acc); border-radius:99px; }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="brand">
+    <span class="mark">⚙️</span>
+    <div><h1>فورج‌نوت</h1><span>دفترچه هوشمند کارگاه</span></div>
+  </div>
+  <div class="hdr-btns"><span class="mark" style="font-size:14px;opacity:.6">نسخه ۳</span></div>
+</header>
+
+<main class="main">
+  <div class="greet">
+    <h2>شب بخیر، استاد 🌙</h2>
+    <p>وضعیت کارگاهت — یک نگاه بنداز</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">۱۲</div><div class="lbl">یادداشت کل</div></div>
+    <div class="stat"><div class="num" style="color:var(--red)">۴ <small>مورد</small></div><div class="lbl">نیاز خرید</div></div>
+    <div class="stat"><div class="num">۲۴</div><div class="lbl">موجودی انبار</div></div>
+    <div class="stat"><div class="num">۳</div><div class="lbl">ساختهٔ این ماه</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><h3>مواد: موجودی و نیاز</h3><span class="sub">جمع کل یادداشت‌ها</span></div>
+    <div class="row"><div class="n"><span class="dotmark"></span><span>مهره چشم مگس</span></div><span class="qty warn">۷ عدد</span></div>
+    <div class="row"><div class="n"><span class="dotmark"></span><span>الکترود جوش</span></div><span class="qty">۲ بسته</span></div>
+    <div class="row"><div class="n"><span class="dotmark"></span><span>لوله ۳۰ میل</span></div><span class="qty">۳ متر</span></div>
+    <div class="row"><div class="n"><span class="dotmark"></span><span>ورق مس</span></div><span class="qty">۱ ورق</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><h3>مجسمه‌های ساخته‌شده</h3><span class="sub">مقایسه ماهانه</span></div>
+    <div class="pcells">
+      <div class="pcell"><b>۳</b><span>این ماه</span></div>
+      <div class="pcell"><b>۲</b><span>ماه قبل</span></div>
+      <div class="pcell"><b class="diff">▲ +۱</b><span>تغییر</span></div>
+      <div class="pcell"><b>۹</b><span>مجموع</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><h3>دسته‌بندی یادداشت‌ها</h3><span class="sub">تحلیل خودکار</span></div>
+    <div class="cat"><span class="cn">کار روزانه</span><div class="bar"><div class="fill" style="width:90%"></div></div><b>۸</b></div>
+    <div class="cat"><span class="cn">خرید</span><div class="bar"><div class="fill" style="width:55%"></div></div><b>۳</b></div>
+    <div class="cat"><span class="cn">ایده</span><div class="bar"><div class="fill" style="width:30%"></div></div><b>۱</b></div>
+  </div>
+</main>
+
+<nav class="nav">
+  <button class="nbtn on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+    داشبورد
+  </button>
+  <button class="nbtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    یادداشت
+  </button>
+  <button class="nbtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 19H15a3 3 0 003-3v-8"/></svg>
+    مواد
+  </button>
+  <button class="nbtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+    مجسمه‌ها
+  </button>
+</nav>
+
+</body>
+</html>
