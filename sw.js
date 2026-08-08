@@ -1,5 +1,5 @@
 /* ForgeNote — Service Worker — آفلاین کامل */
-const CACHE = 'forgenote-v1';
+const CACHE = 'forgenote-v2';
 const ASSETS = [
   './',
   './index.html',
