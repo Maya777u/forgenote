@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110e">
+  <meta name="description" content="فورج‌نوت — دفترچه هوشمند کارگاه: یادداشت، مواد، محصولات و خرید">
+  <title>فورج‌نوت | دفترچه هوشمند کارگاه</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="app-header">
+    <div class="brand">
+      <svg class="gear-spin" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+          <line x1="24" y1="2"  x2="24" y2="8"/><line x1="24" y1="40" x2="24" y2="46"/>
+          <line x1="2"  y1="24" x2="8"  y2="24"/><line x1="40" y1="24" x2="46" y2="24"/>
+          <line x1="8.4" y1="8.4"  x2="12.7" y2="12.7"/><line x1="35.3" y1="35.3" x2="39.6" y2="39.6"/>
+          <line x1="8.4" y1="39.6" x2="12.7" y2="35.3"/><line x1="35.3" y1="12.7" x2="39.6" y2="8.4"/>
+        </g>
+      </svg>
+      <div class="brand-text">
+        <h1>فورج‌نوت</h1>
+        <span>دفترچه هوشمند کارگاه</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="online-dot" id="onlineDot" title="وضعیت اینترنت"></span>
+      <button class="icon-btn" id="installBtn" title="نصب روی گوشی" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Toast ===== -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- ===== Main ===== -->
+  <main class="app-main">
+
+    <!-- نوار پیشنهاد تشخیص خودکار -->
+    <div id="suggestBar" class="suggest-bar" style="display:none"></div>
+
+    <!-- ===== Dashboard ===== -->
+    <section id="view-dashboard" class="view active">
+      <div class="greeting">
+        <h2 id="greetingText">سلام 👋</h2>
+        <p>وضعیت کارگاهت — یه نگاه بنداز</p>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="panel">
+        <div class="panel-head"><h3>⚙️ مواد: موجودی و نیاز</h3><span class="panel-sub">جمع کل یادداشت‌ها</span></div>
+        <div id="dashMaterials"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>📦 مجسمه‌های ساخته‌شده</h3><span class="panel-sub">مقایسه ماهانه</span></div>
+        <div id="dashProducts"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>🏷️ دسته‌بندی یادداشت‌ها</h3><span class="panel-sub">بر اساس تحلیل خودکار</span></div>
+        <div id="dashCats"></div>
+      </div>
+    </section>
+
+    <!-- ===== Notes ===== -->
+    <section id="view-notes" class="view">
+      <div class="view-head">
+        <h2>📝 یادداشت‌ها</h2>
+        <button class="btn primary" data-open-modal="noteModal">+ یادداشت</button>
+      </div>
+      <div class="search-bar">
+        <input type="search" id="noteSearch" class="input" placeholder="جستجو در یادداشت‌ها...">
+      </div>
+      <div id="notesList" class="card-list"></div>
+    </section>
+
+    <!-- ===== Materials ===== -->
+    <section id="view-materials" class="view">
+      <div class="view-head">
+        <h2>🔩 مواد</h2>
+        <button class="btn primary" data-open-modal="materialModal">+ ماده</button>
+      </div>
+      <div class="search-bar">
+        <input type="search" id="materialSearch" class="input" placeholder="جستجوی مواد...">
+      </div>
+      <div class="seg-control">
+        <button class="seg-btn active" data-seg="all">همه</button>
+        <button class="seg-btn" data-seg="inventory">موجودی</button>
+        <button class="seg-btn" data-seg="need">نیاز خرید</button>
+        <button class="seg-btn" data-seg="consumed">مصرف شده</button>
+      </div>
+      <div id="materialsList" class="card-list" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ===== Products ===== -->
+    <section id="view-products" class="view">
+      <div class="view-head">
+        <h2>📦 مجسمه‌ها</h2>
+        <button class="btn primary" data-open-modal="productModal">+ ثبت مجسمه</button>
+      </div>
+      <div id="productsList" class="card-list"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+      <span>داشبورد</span>
+    </button>
+    <button class="nav-btn" data-view="notes">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      <span>یادداشت</span>
+    </button>
+    <button class="nav-btn" data-view="materials">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 19H15a3 3 0 003-3v-8"/></svg>
+      <span>مواد</span>
+    </button>
+    <button class="nav-btn" data-view="products">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+      <span>مجسمه‌ها</span>
+    </button>
+  </nav>
+
+  <!-- ===== Modal: Note ===== -->
+  <div class="modal" id="noteModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="noteModalTitle">یادداشت جدید</h3>
+        <button class="icon-btn modal-close" data-close-modal="noteModal">✕</button>
+      </div>
+      <form id="noteForm" class="modal-body">
+        <input type="hidden" id="noteId">
+        <label>تاریخ
+          <input type="date" id="noteDate" class="input">
+        </label>
+        <label>عنوان
+          <input type="text" id="noteTitle" class="input" placeholder="مثلا: ساخت مگس فولادی">
+        </label>
+        <label>متن یادداشت
+          <textarea id="noteBody" class="input" rows="5" placeholder="امروز چیکار کردی؟ چه موادی نیاز داشتی؟ (مثلا: ۷ مهره چشم مگس و ۳ لوله لازم دارم)"></textarea>
+        </label>
+        <label>دسته‌بندی
+          <select id="noteCategory" class="input">
+            <option value="">— تشخیص خودکار —</option>
+            <option value="کار روزانه">کار روزانه</option>
+            <option value="خرید">خرید</option>
+            <option value="ایده">ایده</option>
+            <option value="مشکل">مشکل</option>
+          </select>
+        </label>
+        <div class="check-row">
+          <input type="checkbox" id="notePinned"> <span>📌 سنجاق شود (مهم)</span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" data-close-modal="noteModal">انصراف</button>
+          <button type="submit" class="btn primary">ذخیره</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Material ===== -->
+  <div class="modal" id="materialModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="materialModalTitle">افزودن ماده</h3>
+        <button class="icon-btn modal-close" data-close-modal="materialModal">✕</button>
+      </div>
+      <form id="materialForm" class="modal-body">
+        <input type="hidden" id="materialId">
+        <label>نام ماده <span class="req">*</span>
+          <input type="text" id="materialName" class="input" placeholder="مثلا: مهره چشم مگس">
+        </label>
+        <label>خانواده
+          <select id="materialFamily" class="input">
+            <option value="مهره">مهره</option>
+            <option value="پیچ">پیچ</option>
+            <option value="لوله">لوله</option>
+            <option value="پروفیل">پروفیل</option>
+            <option value="ورق">ورق</option>
+            <option value="میلگرد">میلگرد</option>
+            <option value="چرخ‌دنده">چرخ‌دنده</option>
+            <option value="یاتاقان">یاتاقان</option>
+            <option value="زنجیر">زنجیر</option>
+            <option value="جوش">جوش</option>
+            <option value="مس">مس</option>
+            <option value="میخ">میخ</option>
+            <option value="برق">برق</option>
+            <option value="رنگ">رنگ</option>
+            <option value="لاستیک">لاستیک</option>
+            <option value="سایر">سایر</option>
+          </select>
+        </label>
+        <div class="row-2">
+          <label>تعداد
+            <input type="number" id="materialQty" class="input" min="1" value="1">
+          </label>
+          <label>واحد
+            <select id="materialUnit" class="input">
+              <option value="عدد">عدد</option>
+              <option value="بسته">بسته</option>
+              <option value="متر">متر</option>
+              <option value="سانتی‌متر">سانتی‌متر</option>
+              <option value="کیلوگرم">کیلوگرم</option>
+              <option value="جفت">جفت</option>
+            </select>
+          </label>
+        </div>
+        <label>وضعیت
+          <select id="materialStatus" class="input">
+            <option value="inventory">موجودی (انبار)</option>
+            <option value="need">نیاز خرید</option>
+            <option value="consumed">مصرف شده</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" data-close-modal="materialModal">انصراف</button>
+          <button type="submit" class="btn primary">ذخیره</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Product ===== -->
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="productModalTitle">ثبت مجسمه</h3>
+        <button class="icon-btn modal-close" data-close-modal="productModal">✕</button>
+      </div>
+      <form id="productForm" class="modal-body">
+        <input type="hidden" id="productId">
+        <label>نام مجسمه <span class="req">*</span>
+          <input type="text" id="productName" class="input" placeholder="مثلا: مگس فولادی">
+        </label>
+        <div class="row-2">
+          <label>تعداد
+            <input type="number" id="productCount" class="input" min="1" value="1">
+          </label>
+          <label>تاریخ (شمسی)
+            <input type="text" id="productDate" class="input" placeholder="مثلا 1404/05/17 — خالی = امروز">
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" data-close-modal="productModal">انصراف</button>
+          <button type="submit" class="btn primary">ذخیره</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Confirm ===== -->
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-box modal-sm">
+      <div class="modal-head"><h3>تأیید حذف</h3></div>
+      <div class="modal-body">
+        <p id="confirmText" style="font-size:13.5px;color:var(--text-dim)">مطمئنی؟</p>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" data-close-modal="confirmModal">انصراف</button>
+          <button type="button" class="btn danger" id="confirmYes">حذف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/jalali.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
